@@ -1,0 +1,15 @@
+# As exclusões da solução, com o porquê de cada linha.
+#
+# .env — o arquivo de variáveis com segredo. Segredo nunca entra na imagem
+#   (slide 30): a imagem é feita para ser distribuída, e tudo dentro dela vaza
+#   para quem baixar. O .env.example é o próximo:
+# .venv/ — o ambiente virtual da MÁQUINA. Ele contém binários do seu sistema
+#   operacional e caminhos absolutos da sua pasta; dentro do container ele é
+#   ruído de centenas de megabytes, e pior: pode ser copiado ANTES da instalação
+#   feita dentro da imagem e disfarçar o erro.
+# .env.example — não tem segredo nenhum, e é justamente por isso que a linha
+#   está comentada no esqueleto: excluí-la é decisão de higiene, não de
+#   segurança. O teste deste laboratório confere só o .env.
+.env
+.venv/
+.env.example

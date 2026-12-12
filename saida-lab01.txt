@@ -1,0 +1,7 @@
+Verificação do Laboratório 01 — o meu projeto em container
+projeto: /home/luciano/CEDAGI/meu-projeto-integrador
+aviso de tempo: a construção pode levar minutos na primeira vez (dezenas de segundos com a imagem base já presente).
+--------------------------------------------------------------
+⚠️  o Docker não respondeu — não foi possível verificar (não é um erro do seu arquivo)
+  ❌ Docker ausente ou parado
+     o que fazer: instale o motor (ver As três rotas, do pacote de abertura) e confira com `docker --version`; depois rode este teste de novo
