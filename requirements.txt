@@ -11,6 +11,9 @@ pandas==3.0.5
 scipy==1.18.1
 pyarrow==25.0.1
 
+# Banco de dados PostgreSQL
+psycopg[binary]
+
 # Visualização
 matplotlib==3.11.1
 seaborn==0.13.2
