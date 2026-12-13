@@ -25,6 +25,8 @@ WORKDIR /app
 COPY --from=construcao /instalado /usr/local
 
 COPY src/ /app/src/
+COPY scripts/ /app/scripts/
+COPY data/amostra/ai4i2020.csv /app/data/amostra/ai4i2020.csv
 
 ENV PYTHONPATH=/app/src
 

@@ -5,3 +5,10 @@
 .venv/
 .env.example
 infra/.env
+.git/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+data/raw/
+notebooks/
+tests/

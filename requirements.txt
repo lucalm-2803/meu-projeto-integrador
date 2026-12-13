@@ -13,6 +13,7 @@ pyarrow==25.0.1
 
 # Banco de dados PostgreSQL
 psycopg[binary]
+boto3==1.36.6
 
 # Visualização
 matplotlib==3.11.1
