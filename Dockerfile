@@ -25,9 +25,10 @@ WORKDIR /app
 COPY --from=construcao /instalado /usr/local
 
 COPY src/ /app/src/
+COPY api/ /app/api/
 COPY scripts/ /app/scripts/
 COPY data/amostra/ai4i2020.csv /app/data/amostra/ai4i2020.csv
 
 ENV PYTHONPATH=/app/src
 
-CMD ["python", "-m", "ams.exemplo"]
+CMD ["uvicorn", "api.principal:app", "--host", "0.0.0.0", "--port", "8000"]
