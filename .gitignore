@@ -21,7 +21,7 @@ data/raw/
 
 # Pacotes do curso (D1-00, laboratórios) — o conteúdo entra, o zip não
 *.zip
-D[0-9]*-*/
+#D[0-9]*-*/
 
 # Python
 __pycache__/
