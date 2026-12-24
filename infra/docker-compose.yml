@@ -1,11 +1,14 @@
-name: ams-ao1
+# Stack N2 isolado dos containers anteriores do AO1.
+name: n2-stack
 
 services:
   banco:
     image: pgvector/pgvector:0.8.6-pg16
     environment:
       POSTGRES_DB: projeto
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ams-local-only}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Configure POSTGRES_PASSWORD em infra/.env}
+    ports:
+      - "127.0.0.1:${PORTA_BANCO:-5432}:5432"
     volumes:
       - dados_banco:/var/lib/postgresql/data
     healthcheck:
@@ -13,14 +16,13 @@ services:
       interval: 5s
       timeout: 3s
       retries: 12
-      start_period: 5s
     restart: unless-stopped
 
   objetos:
     image: bitnamilegacy/minio:2025.7.23-debian-12-r3
     environment:
-      MINIO_ROOT_USER: ${OBJETOS_ACCESS_KEY:-demonstracao}
-      MINIO_ROOT_PASSWORD: ${OBJETOS_SECRET_KEY:-demonstracao-local}
+      MINIO_ROOT_USER: ${OBJETOS_ACCESS_KEY:?Configure OBJETOS_ACCESS_KEY em infra/.env}
+      MINIO_ROOT_PASSWORD: ${OBJETOS_SECRET_KEY:?Configure OBJETOS_SECRET_KEY em infra/.env}
     volumes:
       - dados_objetos:/bitnami/minio/data
     healthcheck:
@@ -28,20 +30,79 @@ services:
       interval: 5s
       timeout: 3s
       retries: 12
-      start_period: 5s
+    restart: unless-stopped
+
+  modelo:
+    image: ollama/ollama:0.33.2
+    ports:
+      - "127.0.0.1:${MODELO_PORT:-11434}:11434"
+    volumes:
+      - dados_modelo:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    restart: unless-stopped
+
+  automacao:
+    image: n8nio/n8n:2.37.7
+    environment:
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:?Configure N8N_ENCRYPTION_KEY em infra/.env}
+      WEBHOOK_URL: http://automacao:5678/
+    ports:
+      - "127.0.0.1:${N8N_PORT:-5678}:5678"
+    volumes:
+      - dados_automacao:/home/node/.n8n
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O- http://localhost:5678/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 20s
+    restart: unless-stopped
+
+  rastros:
+    image: arizephoenix/phoenix:version-20.5.0
+    environment:
+      PHOENIX_WORKING_DIR: /mnt/data
+    ports:
+      - "127.0.0.1:${PHOENIX_PORT:-6006}:6006"
+    volumes:
+      - dados_rastros:/mnt/data
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://localhost:6006/', timeout=3)",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
     restart: unless-stopped
 
   api:
     build:
       context: ..
       dockerfile: Dockerfile
-    command: ["uvicorn", "ams.api:app", "--host", "0.0.0.0", "--port", "8000"]
+    command: ["uvicorn", "api.principal:app", "--host", "0.0.0.0", "--port", "8000"]
     environment:
-      BANCO_URL: postgresql://postgres:${POSTGRES_PASSWORD:-ams-local-only}@banco:5432/projeto
+      BANCO_URL: postgresql://postgres:${POSTGRES_PASSWORD}@banco:5432/projeto
       OBJETOS_URL: http://objetos:9000
-      OBJETOS_ACCESS_KEY: ${OBJETOS_ACCESS_KEY:-demonstracao}
-      OBJETOS_SECRET_KEY: ${OBJETOS_SECRET_KEY:-demonstracao-local}
+      OBJETOS_ACCESS_KEY: ${OBJETOS_ACCESS_KEY}
+      OBJETOS_SECRET_KEY: ${OBJETOS_SECRET_KEY}
       OBJETOS_BUCKET: ${OBJETOS_BUCKET:-projeto}
+      MODELO_ORIGEM: ${MODELO_ORIGEM:-local}
+      MODELO_URL: http://modelo:11434/v1
+      MODELO_NOME: ${MODELO_NOME:-qwen2.5:3b-instruct-q4_K_M}
+      AUTOMACAO_URL: http://automacao:5678
+      RASTROS_DESTINO: ${RASTROS_DESTINO:-local}
+      RASTROS_URL: http://rastros:6006
+      API_URL: http://127.0.0.1:8000
     ports:
       - "127.0.0.1:${API_PORT:-8000}:8000"
     depends_on:
@@ -49,13 +110,19 @@ services:
         condition: service_healthy
       objetos:
         condition: service_healthy
+      modelo:
+        condition: service_healthy
+      automacao:
+        condition: service_healthy
+      rastros:
+        condition: service_healthy
     healthcheck:
       test:
         [
           "CMD",
           "python",
           "-c",
-          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/saude', timeout=3)",
+          "import json,urllib.request; estado=json.load(urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)); raise SystemExit(0 if estado.get('pronto') else 1)",
         ]
       interval: 5s
       timeout: 5s
@@ -66,3 +133,6 @@ services:
 volumes:
   dados_banco:
   dados_objetos:
+  dados_modelo:
+  dados_automacao:
+  dados_rastros:

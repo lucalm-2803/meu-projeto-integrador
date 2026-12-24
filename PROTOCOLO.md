@@ -2,9 +2,11 @@
 
 **Projeto:** AMS — Assistente de Manutenção Segura
 
-As medições desta entrega usam as respostas gravadas fornecidas pelo pacote do
-Laboratório 05. A origem `gravado` preserva a latência medida na máquina que
-produziu cada gravação; ela não representa a latência desta máquina.
+Os arquivos originais `medicoes-local.csv` e `medicoes-api.csv` do Laboratório
+05 usam as respostas gravadas fornecidas pelo pacote; a origem `gravado`
+preserva a latência da máquina que produziu cada gravação. A medição ao vivo
+adicional da entrega N2 está em `D4-05-laboratorios-E3/medicoes-local-n2.csv`,
+com o mesmo protocolo, executada neste host e descrita em `00-modelo-local.md`.
 
 ## 1. Unidade de custo — em que eu conto o consumo do modelo
 

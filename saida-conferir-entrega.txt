@@ -1,0 +1,33 @@
+Conferência da entrega final
+/app
+
+✅ 1 · Os seis serviços
+      infra/docker-compose.yml
+✅ 2 · A rota de saúde
+✅ 2 · O roteador de ferramentas, ligado e vazio
+✅ 2 · Testes da API
+      2048 arquivo(s)
+✅ 3 · A URL pública, registrada
+      https://meu-projeto-integrador-api.onrender.com
+✅ 4 · O registro da execução local
+      00-modelo-local.md
+✅ 5 · A ficha de custo existe
+      custo.md
+✅ 5 · Os três cenários
+      3 encontrado(s)
+✅ 5 · Todo preço com o volume ao lado
+✅ 5 · As premissas, declaradas
+✅ 5 · A recomendação
+➖ 5 · A recomendação é defensável?
+      o que fazer: este programa não julga isso, e não vai fingir que julga. Quem lê é o professor
+✅ 6 · O guia de infraestrutura
+      infra/README.md, 5 bloco(s) de comando
+❌ 7 · O vídeo de três minutos
+      o que fazer: registre o endereço do vídeo no `ENTREGA.md`, em linha própria e rotulada — as duas linhas do `ENTREGA.md`, com os rótulos:
+        URL: https://o-endereco-do-seu-servico/
+        Vídeo: https://o-endereco-do-seu-video. São cerca de vinte minutos de trabalho, e gravá-lo já é subir o stack uma vez depois do fim das aulas
+
+❌ 1 item(ns) a corrigir.
+➖ 1 item(ns) de ausência declarada ou de leitura humana — leia cada um.
+
+Isto conferiu a FORMA. Nota nenhuma sai daqui: o julgamento do que você escreveu é do professor, e é o trabalho da correção.

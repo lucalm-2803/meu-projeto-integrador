@@ -1,0 +1,24 @@
+# origem: local | medido em: 2026-12-24T01:49:18+00:00
+# protocolo: unidade=tokens | latencia inclui: só a chamada, validação da entrada | percentis=interpolado | premissa=1 chamada por vez
+pergunta,origem,modelo,latencia_ms,tamanho_resposta,momento
+P01,local,qwen2.5:3b-instruct-q4_K_M,4975,143,2026-12-24T01:44:49+00:00
+P02,local,qwen2.5:3b-instruct-q4_K_M,8073,146,2026-12-24T01:44:54+00:00
+P03,local,qwen2.5:3b-instruct-q4_K_M,32220,745,2026-12-24T01:45:02+00:00
+P04,local,qwen2.5:3b-instruct-q4_K_M,14195,299,2026-12-24T01:45:35+00:00
+P05,local,qwen2.5:3b-instruct-q4_K_M,29574,571,2026-12-24T01:45:49+00:00
+P06,local,qwen2.5:3b-instruct-q4_K_M,10193,213,2026-12-24T01:46:18+00:00
+P07,local,qwen2.5:3b-instruct-q4_K_M,8092,162,2026-12-24T01:46:28+00:00
+P08,local,qwen2.5:3b-instruct-q4_K_M,7245,106,2026-12-24T01:46:37+00:00
+P09,local,qwen2.5:3b-instruct-q4_K_M,8234,187,2026-12-24T01:46:44+00:00
+P10,local,qwen2.5:3b-instruct-q4_K_M,10764,189,2026-12-24T01:46:52+00:00
+P11,local,qwen2.5:3b-instruct-q4_K_M,8685,124,2026-12-24T01:47:03+00:00
+P12,local,qwen2.5:3b-instruct-q4_K_M,16983,414,2026-12-24T01:47:12+00:00
+P13,local,qwen2.5:3b-instruct-q4_K_M,11289,176,2026-12-24T01:47:28+00:00
+P14,local,qwen2.5:3b-instruct-q4_K_M,6175,103,2026-12-24T01:47:40+00:00
+P15,local,qwen2.5:3b-instruct-q4_K_M,10611,201,2026-12-24T01:47:46+00:00
+P16,local,qwen2.5:3b-instruct-q4_K_M,18193,310,2026-12-24T01:47:57+00:00
+P17,local,qwen2.5:3b-instruct-q4_K_M,10626,137,2026-12-24T01:48:15+00:00
+P18,local,qwen2.5:3b-instruct-q4_K_M,14741,299,2026-12-24T01:48:25+00:00
+P19,local,qwen2.5:3b-instruct-q4_K_M,8707,173,2026-12-24T01:48:40+00:00
+P20,local,qwen2.5:3b-instruct-q4_K_M,28819,510,2026-12-24T01:48:49+00:00
+# p50=10618.5 ms | p95=29706.3 ms | definicao=interpolado
