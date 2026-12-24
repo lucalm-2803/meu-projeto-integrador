@@ -1,0 +1,45 @@
+# Segredos — nunca versionar
+.env
+.env.local
+*.env
+!.env.example
+infra/.env
+chaves-dev.env
+*.key
+
+# Arquivo de exemplo
+.env.example
+!/.env.example
+
+# Ambiente virtual
+.venv/
+venv/
+
+# Dados baixados (data/raw é regenerável pelo scripts/baixar-dados.py;
+# data/amostra e data/fixtures SÃO versionados)
+data/raw/
+
+# Pacotes do curso (D1-00, laboratórios) — o conteúdo entra, o zip não
+*.zip
+D[0-9]*-*/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Ferramentas
+.vscode/
+.pytest_cache/
+.ruff_cache/
+.coverage
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Sistema operacional
+Thumbs.db
+.DS_Store
+desktop.ini
