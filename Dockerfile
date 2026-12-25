@@ -1,33 +1,22 @@
-# A imagem do meu projeto — Laboratório 01 (D4-E1, slides 32 e 33).
-#
-# A estrutura abaixo é a do slide 27 (construção em dois estágios). As linhas
-# marcadas com ┌ PREENCHER ┐ são as que faltam; nada mais muda.
-#
-# Duas regras antes de começar:
-#   1. O arquivo de exclusões (.dockerignore) se escreve ANTES da primeira
-#      construção (slide 32, item 3).
-#   2. Complete os dois blocos do primeiro estágio na ordem em que eles estão —
-#      a ordem é parte do exercício, e a folha de observação pede a conta.
-
 FROM python:3.12 AS construcao
 
 WORKDIR /app
 
 COPY requirements.txt .
-RUN mkdir -p /instalado && pip install --prefix=/instalado -r requirements.txt
+RUN mkdir -p /instalado && pip install --no-cache-dir --prefix=/instalado -r requirements.txt
 
 FROM python:3.12-slim
 
 WORKDIR /app
 
-# Este COPY já está pronto — ele traz as bibliotecas E os programas de linha
-# de comando que o pip instalou no primeiro estágio:
 COPY --from=construcao /instalado /usr/local
+COPY src/ ./src/
+COPY api/ ./api/
+COPY servidor.py .
+COPY scripts/ ./scripts/
 
-COPY src/ /app/src/
-COPY scripts/ /app/scripts/
-COPY data/amostra/ai4i2020.csv /app/data/amostra/ai4i2020.csv
+ENV PYTHONPATH=/app/src \
+    PYTHONUNBUFFERED=1
 
-ENV PYTHONPATH=/app/src
-
-CMD ["python", "-m", "ams.exemplo"]
+EXPOSE 8000
+CMD ["python", "servidor.py"]

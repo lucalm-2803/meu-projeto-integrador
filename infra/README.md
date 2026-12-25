@@ -1,33 +1,27 @@
-# Infraestrutura local do AMS
+# Stack local da entrega N2
 
-Este stack atende ao caminho completo da Atividade Orientada 1: a API do AMS,
-PostgreSQL com pgvector e MinIO para armazenamento de objetos. Não exige conta
-AWS nem outro serviço de nuvem.
+O Compose sobe os seis serviços exigidos: PostgreSQL com pgvector, MinIO,
+Ollama, n8n, Phoenix e a API FastAPI. O projeto Compose tem nome próprio (`n2-stack`) e as portas publicadas ficam
+limitadas a `127.0.0.1`; assim, ele não substitui os containers AO1 existentes
+nem expõe os serviços à rede local. `COMPOSE_PROJECT_NAME` em `infra/.env`
+pode selecionar outro namespace de containers e volumes para preservar dados
+de uma execução anterior.
 
-## Preparar variáveis
+## Preparação
 
-Na raiz do repositório, copie o exemplo se `infra/.env` ainda não existir:
+Se `infra/.env` ainda não existir, copie o exemplo:
 
 ```bash
 cp infra/.env.example infra/.env
 ```
 
-Se já existe um `infra/.env` de outro laboratório, não o sobrescreva. O stack
-AO1 aceita os valores locais padrão do Compose; para reproduzir exatamente a
-configuração validada sem usar esse arquivo, passe
-`--env-file infra/.env.example` aos comandos abaixo.
-
-O perfil local tem credenciais de desenvolvimento padrão no Compose. Se
-preencher `POSTGRES_PASSWORD`, `OBJETOS_ACCESS_KEY` ou `OBJETOS_SECRET_KEY` no
-`infra/.env`, o mesmo valor é usado pelos serviços correspondentes. Não
-reutilize esses valores em produção e nunca versione `infra/.env`.
-
-Se você tinha exportado credenciais de um destino remoto no terminal, limpe-as
-antes de subir este perfil:
-
-```bash
-unset OBJETOS_URL OBJETOS_ACCESS_KEY OBJETOS_SECRET_KEY OBJETOS_BUCKET AWS_DEFAULT_REGION
-```
+Preencha `POSTGRES_PASSWORD`, `OBJETOS_ACCESS_KEY`, `OBJETOS_SECRET_KEY` e
+`N8N_ENCRYPTION_KEY` no arquivo privado. A senha do PostgreSQL é usada também
+em uma URL de conexão; para senhas com caracteres reservados de URL, preencha
+`POSTGRES_PASSWORD_URLENCODED` com a versão percent-encoded. Para gerar uma
+chave n8n, use `openssl rand -hex 32`. Não sobrescreva um `infra/.env`
+existente e nunca o adicione ao Git. As portas podem ser alteradas se já
+estiverem ocupadas.
 
 ## Subir e conferir
 
@@ -35,42 +29,58 @@ Execute na raiz do repositório:
 
 ```bash
 docker compose --env-file infra/.env -f infra/docker-compose.yml up -d --build --wait
+docker compose --env-file infra/.env -f infra/docker-compose.yml ps
 docker compose --env-file infra/.env -f infra/docker-compose.yml exec -T api python scripts/verifica_stack.py
 ```
 
-O primeiro comando constrói a imagem e aguarda a saúde da API, do banco e do
-armazenamento de objetos. O verificador precisa rodar dentro do serviço `api`,
-onde `banco` e `objetos` são nomes resolvidos pela rede do Compose. Deve
-imprimir três verificações aprovadas e sair com código zero.
+O verificador testa o banco e pgvector, uma operação de gravação no bucket S3,
+o modelo, n8n, Phoenix, `/health`, `/docs` e o roteador `/tools` vazio. O
+modelo pode estar sem pesos: isso aparece como aviso, não como falha do stack.
 
-Para abrir a API localmente, use <http://localhost:8000/docs>. A rota
-`/saude` confirma que a aplicação está respondendo.
-
-## Busca vetorial no domínio
-
-O exemplo seleciona 50 registros da amostra AI4I de manutenção industrial,
-transforma os textos localmente em vetores de 384 dimensões e consulta pgvector
-por distância de cosseno. Não baixa um modelo nem envia dados a um serviço
-externo.
+Para baixar o modelo usado na medição local:
 
 ```bash
-docker compose --env-file infra/.env -f infra/docker-compose.yml exec -T api python scripts/busca_dominio.py
+docker compose --env-file infra/.env -f infra/docker-compose.yml exec modelo ollama pull qwen2.5:3b-instruct-q4_K_M
 ```
 
-A saída mostra a consulta e os cinco registros mais próximos, com a distância
-e o trecho correspondente.
-
-## Encerrar
+Depois, a medição do Laboratório 05 pode ser refeita do host, com o protocolo
+da raiz e o projeto de referência do pacote N2:
 
 ```bash
+MODELO_URL=http://127.0.0.1:11434/v1 MODELO_NOME=qwen2.5:3b-instruct-q4_K_M \
+  python D4-05-laboratorios-E3/esqueleto-lab05/medir.py --origem local \
+  --referencia D04-N2/D4-09-fechar-a-n2/projeto-referencia \
+  --saida D4-05-laboratorios-E3/medicoes-local-n2.csv
+```
+
+## Endereços locais
+
+Os endereços abaixo são os padrões do exemplo. Nesta máquina, `infra/.env`
+usa a porta `18000` para a API, `15432` para o banco, `15678` para n8n e
+`16006` para Phoenix; portanto, a documentação da API fica em
+`http://localhost:18000/docs`.
+
+| Serviço | Endereço |
+|---|---|
+| API e OpenAPI | `http://localhost:8000/docs` |
+| Saúde da API | `http://localhost:8000/health` |
+| Modelo Ollama | `http://localhost:11434` |
+| n8n | `http://localhost:5678` |
+| Phoenix | `http://localhost:6006` |
+
+As portas são configuráveis no `infra/.env`. O banco também é publicado apenas
+em localhost para ferramentas de desenvolvimento; MinIO permanece acessível
+somente pela rede interna do Compose.
+
+## Testes e encerramento
+
+```bash
+python -m pytest -q tests/test_principal.py
+python D4-05-laboratorios-E3/teste-lab04.py
+python D4-05-laboratorios-E3/teste-lab05.py
 docker compose --env-file infra/.env -f infra/docker-compose.yml down
 ```
 
-`down` remove os containers, mas preserva os volumes nomeados. Use `down -v`
-somente se quiser apagar os dados persistidos do banco e do MinIO.
-
-### Acesso ao Docker
-
-Em máquinas onde o usuário não tem acesso ao socket Docker, prefixe os comandos
-`docker compose` com `sudo -A`. Se o usuário já tiver permissão, não precisa
-desse prefixo. Não execute os comandos Python com privilégios administrativos.
+`down` remove os containers e preserva os volumes nomeados. Use `down -v`
+somente se quiser apagar os dados persistidos do banco, MinIO, Ollama, n8n e
+Phoenix.

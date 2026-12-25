@@ -12,3 +12,4 @@ __pycache__/
 data/raw/
 notebooks/
 tests/
+D[0-9]*-*/
