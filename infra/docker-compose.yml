@@ -91,7 +91,7 @@ services:
       dockerfile: Dockerfile
     command: ["uvicorn", "api.principal:app", "--host", "0.0.0.0", "--port", "8000"]
     environment:
-      BANCO_URL: postgresql://postgres:${POSTGRES_PASSWORD}@banco:5432/projeto
+      BANCO_URL: postgresql://postgres:${POSTGRES_PASSWORD_URLENCODED:-${POSTGRES_PASSWORD}}@banco:5432/projeto
       OBJETOS_URL: http://objetos:9000
       OBJETOS_ACCESS_KEY: ${OBJETOS_ACCESS_KEY}
       OBJETOS_SECRET_KEY: ${OBJETOS_SECRET_KEY}

@@ -1,5 +1,5 @@
 Conferência da entrega final
-/app
+/home/luciano/CEDAGI/meu-projeto-integrador
 
 ✅ 1 · Os seis serviços
       infra/docker-compose.yml
@@ -8,7 +8,7 @@ Conferência da entrega final
 ✅ 2 · Testes da API
       2048 arquivo(s)
 ✅ 3 · A URL pública, registrada
-      https://meu-projeto-integrador-api.onrender.com
+      https://meu-projeto-integrador-api.onrender.com/docs
 ✅ 4 · O registro da execução local
       00-modelo-local.md
 ✅ 5 · A ficha de custo existe
@@ -22,12 +22,10 @@ Conferência da entrega final
       o que fazer: este programa não julga isso, e não vai fingir que julga. Quem lê é o professor
 ✅ 6 · O guia de infraestrutura
       infra/README.md, 5 bloco(s) de comando
-❌ 7 · O vídeo de três minutos
-      o que fazer: registre o endereço do vídeo no `ENTREGA.md`, em linha própria e rotulada — as duas linhas do `ENTREGA.md`, com os rótulos:
-        URL: https://o-endereco-do-seu-servico/
-        Vídeo: https://o-endereco-do-seu-video. São cerca de vinte minutos de trabalho, e gravá-lo já é subir o stack uma vez depois do fim das aulas
+✅ 7 · O vídeo de três minutos
+      https://github.com/lucalm-2803/meu-projeto-integrador/blob/D04/D04-N2/demonstrando-api-d04-n2.mp4
 
-❌ 1 item(ns) a corrigir.
+✅ a forma dos sete itens está completa.
 ➖ 1 item(ns) de ausência declarada ou de leitura humana — leia cada um.
 
 Isto conferiu a FORMA. Nota nenhuma sai daqui: o julgamento do que você escreveu é do professor, e é o trabalho da correção.

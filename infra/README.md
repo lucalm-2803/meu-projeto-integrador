@@ -1,9 +1,11 @@
 # Stack local da entrega N2
 
 O Compose sobe os seis serviços exigidos: PostgreSQL com pgvector, MinIO,
-Ollama, n8n, Phoenix e a API FastAPI. O projeto Compose tem nome próprio
-(`n2-stack`) e as portas publicadas ficam limitadas a `127.0.0.1`; assim, ele
-não substitui os containers AO1 existentes nem expõe os serviços à rede local.
+Ollama, n8n, Phoenix e a API FastAPI. O projeto Compose tem nome próprio (`n2-stack`) e as portas publicadas ficam
+limitadas a `127.0.0.1`; assim, ele não substitui os containers AO1 existentes
+nem expõe os serviços à rede local. `COMPOSE_PROJECT_NAME` em `infra/.env`
+pode selecionar outro namespace de containers e volumes para preservar dados
+de uma execução anterior.
 
 ## Preparação
 
@@ -14,9 +16,12 @@ cp infra/.env.example infra/.env
 ```
 
 Preencha `POSTGRES_PASSWORD`, `OBJETOS_ACCESS_KEY`, `OBJETOS_SECRET_KEY` e
-`N8N_ENCRYPTION_KEY` no arquivo privado. Para gerar uma chave n8n, use
-`openssl rand -hex 32`. Não sobrescreva um `infra/.env` existente e nunca o
-adicione ao Git. As portas podem ser alteradas se já estiverem ocupadas.
+`N8N_ENCRYPTION_KEY` no arquivo privado. A senha do PostgreSQL é usada também
+em uma URL de conexão; para senhas com caracteres reservados de URL, preencha
+`POSTGRES_PASSWORD_URLENCODED` com a versão percent-encoded. Para gerar uma
+chave n8n, use `openssl rand -hex 32`. Não sobrescreva um `infra/.env`
+existente e nunca o adicione ao Git. As portas podem ser alteradas se já
+estiverem ocupadas.
 
 ## Subir e conferir
 
@@ -49,6 +54,11 @@ MODELO_URL=http://127.0.0.1:11434/v1 MODELO_NOME=qwen2.5:3b-instruct-q4_K_M \
 ```
 
 ## Endereços locais
+
+Os endereços abaixo são os padrões do exemplo. Nesta máquina, `infra/.env`
+usa a porta `18000` para a API, `15432` para o banco, `15678` para n8n e
+`16006` para Phoenix; portanto, a documentação da API fica em
+`http://localhost:18000/docs`.
 
 | Serviço | Endereço |
 |---|---|
